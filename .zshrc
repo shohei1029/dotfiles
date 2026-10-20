@@ -73,6 +73,17 @@ if (( ${+commands[brew]} )); then
     # Autoload prezto module functions (git-info, etc.); antidote loads each
     # module's root but not its functions/ subdir like prezto's own init.zsh does.
     if [[ -n "$ZPREZTODIR" ]]; then
+        # prezto の外部テーマ等は submodule。初回 clone で submodule だけ失敗すると
+        # 壊れた symlink が残り (antidote は既存ディレクトリを再 clone しない)、
+        # promptinit が "Couldn't read file ... containing theme" を出し続ける。
+        # 壊れた symlink があれば submodule を取り直す (次回起動から直る)。
+        _broken=( ${ZPREZTODIR}/modules/*/functions/*(-@N[1]) )
+        if (( $#_broken )); then
+            print -u2 "zshrc: prezto submodules missing; fetching them..."
+            git -C "$ZPREZTODIR" submodule update --init --recursive --force --depth 1 >/dev/null 2>&1 \
+                || print -u2 "zshrc: failed; run: git -C $ZPREZTODIR submodule update --init --recursive --force"
+        fi
+        unset _broken
         fpath=(${ZPREZTODIR}/modules/*/functions(/FN) $fpath)
         autoload -Uz ${ZPREZTODIR}/modules/*/functions/^([_.]*|prompt_*_setup|README*)(-.N:t)
     fi
