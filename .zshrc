@@ -58,8 +58,15 @@ if (( ${+commands[brew]} )); then
     source "$(brew --prefix)/share/antidote/antidote.zsh"
 
     # Regenerate the static bundle whenever the plugin list changes.
+    # clone に失敗しても antidote はそのプラグインを抜いた bundle を書き出す。
+    # そのままだと .txt より新しいので二度と再生成されず、欠けたまま固定される
+    # (xiang が欠けると seraph が見つからず prompt が usage を出す)。失敗時は
+    # mtime を 1970 年に戻し、今回は欠けた bundle で起動しつつ次回起動で再試行する。
     if [[ ! ${zsh_plugins}.zsh -nt ${zsh_plugins}.txt ]]; then
-        antidote bundle <${zsh_plugins}.txt >| ${zsh_plugins}.zsh
+        if ! antidote bundle <${zsh_plugins}.txt >| ${zsh_plugins}.zsh; then
+            touch -t 197001010000 ${zsh_plugins}.zsh
+            print -u2 "zshrc: antidote bundle failed; will retry on next shell start."
+        fi
     fi
     source ${zsh_plugins}.zsh
 
@@ -75,7 +82,12 @@ fi
 #use prompt from prezto
 autoload -Uz promptinit
 promptinit
-prompt seraph
+# テーマが無い時に `prompt seraph` は usage を延々と表示するだけなので、原因を出す。
+if (( ${prompt_themes[(Ie)seraph]} )); then
+    prompt seraph
+else
+    print -u2 "zshrc: prompt theme 'seraph' not found (shohei1029/xiang not loaded; check antidote / brew)."
+fi
 zstyle ':prezto:module:prompt' pwd-length 'long' #do not abbreviate working directory path
 
 
