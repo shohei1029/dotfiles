@@ -5,7 +5,9 @@ CANDIDATES := $(wildcard .??*) bin
 # repo config — so tools appending to ~/.zshrc / ~/.bashrc can't dirty the
 # tracked repo file. Machine-local settings still go in ~/.zshrc.local etc.
 STUBS      := .zshrc .bashrc
-EXCLUSIONS := .DS_Store .git .gitmodules .gitignore .travis.yml .config .ssh .env .env.example $(STUBS)
+# %.zwc: .zshrc が自分を zcompile した .zshrc.zwc。$HOME に symlink すると zsh が
+# stub の ~/.zshrc より優先して読み、古いコンパイル結果のまま更新されなくなる。
+EXCLUSIONS := .DS_Store .git .gitmodules .gitignore .travis.yml .config .ssh .env .env.example $(STUBS) %.zwc
 DOTFILES   := $(filter-out $(EXCLUSIONS), $(CANDIDATES))
 
 .DEFAULT_GOAL := help
@@ -32,6 +34,10 @@ deploy: ## Create symlink to home directory
 		esac; \
 	fi
 	@set -e; $(foreach val, $(DOTFILES), ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
+	@# 以前の deploy が作った *.zwc の symlink (上記 EXCLUSIONS 参照) を片付ける。
+	@for f in $(HOME)/.*.zwc; do \
+		case "$$(readlink "$$f")" in $(DOTPATH)/*) rm -fv "$$f";; esac; \
+	done
 	@set -e; $(foreach val, $(STUBS), \
 		if [ -L "$(HOME)/$(val)" ]; then rm -f "$(HOME)/$(val)"; fi; \
 		if [ ! -e "$(HOME)/$(val)" ]; then \
