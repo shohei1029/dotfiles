@@ -7,7 +7,7 @@ CANDIDATES := $(wildcard .??*) bin
 STUBS      := .zshrc .bashrc
 # %.zwc: .zshrc が自分を zcompile した .zshrc.zwc。$HOME に symlink すると zsh が
 # stub の ~/.zshrc より優先して読み、古いコンパイル結果のまま更新されなくなる。
-EXCLUSIONS := .DS_Store .git .gitmodules .gitignore .travis.yml .config .ssh .env .env.example $(STUBS) %.zwc
+EXCLUSIONS := .DS_Store .git .gitmodules .gitignore .travis.yml .config .ssh .env .env.example .isaac $(STUBS) %.zwc
 DOTFILES   := $(filter-out $(EXCLUSIONS), $(CANDIDATES))
 
 .DEFAULT_GOAL := help

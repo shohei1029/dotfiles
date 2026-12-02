@@ -39,7 +39,7 @@ which loads `lua/config/{options,keymaps,lazy}.lua`; `lazy.lua` bootstraps
 lazy.nvim into `stdpath("data")/lazy` (outside the repo, so plugin sources never
 dirty the tree — unlike the old dein setup, which cloned into the repo) and
 auto-imports every spec under `lua/plugins/`. Add a plugin by dropping a new
-`lua/plugins/<name>.lua` returning a spec table; don't hand-edit a lockfile.
+`lua/plugins/<name>.lua` returning a spec table; `lazy-lock.json` is git-ignored (each machine tracks latest plugin versions).
 Language tooling is LSP-based: mason installs servers, `nvim-lspconfig` wires
 them, `conform.nvim` formats and `nvim-lint` lints (replacing the old
 deoplete/ale stack). nvim-treesitter is pinned to the `master` branch (the

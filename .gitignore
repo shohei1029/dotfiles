@@ -16,3 +16,9 @@
 
 # zcompile output (regenerated on shell startup)
 .zshrc.zwc
+
+# Isaac (local agent settings)
+.isaac/
+
+# lazy.nvim lockfile (各マシンで最新版を取る方針)
+.config/nvim/lazy-lock.json
