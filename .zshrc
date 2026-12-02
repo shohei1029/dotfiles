@@ -4,14 +4,11 @@ alias f='ls -F'
 alias l='ls -l'
 alias a='ls -a'
 alias lh='ls -lh'
-alias ipynb='ipython notebook'
-alias ipnb='ipynb'
-alias jpnb='jupyter notebook'
 alias nv='nvim'
 alias emacs='sl'
-alias brewup='brew update && brew upgrade && brew cleanup'
+alias brewup='brew update && brew upgrade --yes && brew cleanup'
 
-case "${OSTYPE}" in 
+case "${OSTYPE}" in
 darwin*)
 	alias ls='ls -G'
 	alias ll='ls -lG'
