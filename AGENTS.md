@@ -31,7 +31,10 @@ the repo was just fetched and `init` installs brew itself.
 **Deploy via symlink (Makefile).** `deploy` globs `.??*` + `bin` (the
 `CANDIDATES`/`DOTFILES`/`EXCLUSIONS` vars), then `ln -sfnv` each into `$HOME`.
 `.config/nvim` is symlinked separately because `.config` is in `EXCLUSIONS`
-(globbing the whole `.config` dir didn't work reliably). Editing a file here is
+(globbing the whole `.config` dir didn't work reliably). Single-file links
+(`karabiner.json`, `.ssh/config`) move a pre-existing real file to
+`.bak.<timestamp>` instead of letting `ln -f` delete it — apps like Karabiner
+write their GUI edits to that file. Editing a file here is
 editing the live config — no copy step.
 
 **Neovim config is Lua + lazy.nvim.** Entry point is `.config/nvim/init.lua`,

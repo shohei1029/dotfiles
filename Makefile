@@ -61,9 +61,17 @@ deploy: ## Create symlink to home directory
 	mkdir -p "$$(dirname "$$ESPANSO_DIR")"; \
 	ln -sfnv "$(abspath .config/espanso)" "$$ESPANSO_DIR"
 	@mkdir -p $(HOME)/.config/karabiner
-	ln -sfnv $(abspath .config/karabiner/karabiner.json) ~/.config/karabiner/karabiner.json
 	@mkdir -p $(HOME)/.ssh && chmod 700 $(HOME)/.ssh
-	ln -sfnv $(abspath .ssh/config) ~/.ssh/config
+	@# 単体ファイルの link。既存の実ファイル (GUI で編集した karabiner.json など) は
+	@# ln -f で消さずに .bak.<日時> へ退避する。
+	@for pair in ".config/karabiner/karabiner.json:$(HOME)/.config/karabiner/karabiner.json" \
+	             ".ssh/config:$(HOME)/.ssh/config"; do \
+		src="$(DOTPATH)/$${pair%%:*}"; dst="$${pair#*:}"; \
+		if [ -e "$$dst" ] && [ ! -L "$$dst" ]; then \
+			mv -v "$$dst" "$$dst.bak.$$(date +%Y%m%d%H%M%S)"; \
+		fi; \
+		ln -sfnv "$$src" "$$dst"; \
+	done
 
 #vim, bash, zsh, tmux and bin dir (hard coding)
 min_deploy: ## deploy: of minimized setting files in 'min_sets' dir (by S.N.)
