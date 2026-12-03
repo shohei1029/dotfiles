@@ -52,6 +52,14 @@ deploy: ## Create symlink to home directory
 	ln -sfnv $(abspath .config/nvim) ~/.config/
 	ln -sfnv $(abspath .config/git) ~/.config/
 	ln -sfnv $(abspath .config/btop) ~/.config/
+	@# espanso: macOS は ~/Library/Application Support/espanso、Linux は ~/.config/espanso を読む。
+	@# 既存の実ディレクトリ (espanso 初回起動で作られる) は消さずに .bak.<日時> へ退避する。
+	@ESPANSO_DIR="$$(if [ "$$(uname)" = Darwin ]; then echo "$(HOME)/Library/Application Support/espanso"; else echo "$(HOME)/.config/espanso"; fi)"; \
+	if [ -d "$$ESPANSO_DIR" ] && [ ! -L "$$ESPANSO_DIR" ]; then \
+		mv -v "$$ESPANSO_DIR" "$$ESPANSO_DIR.bak.$$(date +%Y%m%d%H%M%S)"; \
+	fi; \
+	mkdir -p "$$(dirname "$$ESPANSO_DIR")"; \
+	ln -sfnv "$(abspath .config/espanso)" "$$ESPANSO_DIR"
 	@mkdir -p $(HOME)/.config/karabiner
 	ln -sfnv $(abspath .config/karabiner/karabiner.json) ~/.config/karabiner/karabiner.json
 	@mkdir -p $(HOME)/.ssh && chmod 700 $(HOME)/.ssh

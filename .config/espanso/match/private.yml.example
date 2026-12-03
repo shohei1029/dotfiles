@@ -1,0 +1,7 @@
+# 個人情報 (メアド・住所など) を含む snippet のテンプレート。
+# private.yml にコピーして使う (private.yml は git-ignored)。
+#   cp private.yml.example private.yml
+# espanso は match/ 内の *.yml を全部読むので、ここに書けば base.yml と併用される。
+matches:
+  - trigger: ";mail"
+    replace: "you@example.com"

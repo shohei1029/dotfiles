@@ -22,3 +22,6 @@
 
 # lazy.nvim lockfile (各マシンで最新版を取る方針)
 .config/nvim/lazy-lock.json
+
+# espanso: 個人情報を含む snippet (テンプレートは private.yml.example)
+.config/espanso/match/private.yml

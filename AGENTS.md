@@ -94,6 +94,11 @@ stays accurate.
 ## Conventions
 
 - **Secrets** go in `.env` (git-ignored); `.env.example` is the template.
+- **espanso** config lives in `.config/espanso/`; `deploy` symlinks the whole
+  dir to `~/Library/Application Support/espanso` (macOS) or `~/.config/espanso`
+  (Linux), moving any pre-existing real dir to `.bak.<timestamp>`. Snippets with
+  personal info (email addresses etc.) go in `match/private.yml` (git-ignored;
+  template `private.yml.example`) — never in `base.yml`, since this repo is public.
 - **`min_sets/`** holds standalone minimal vim/zsh/bash/tmux configs for
   servers where the full setup is overkill — keep them dependency-free.
 - **`bin/`** is symlinked onto `PATH`. Most files are vendored iTerm2

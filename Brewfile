@@ -42,5 +42,6 @@ brew "sl"    # `emacs` alias のお遊び
 # cask は macOS 専用 (Linuxbrew には無い) ので mac 判定で囲む。
 if OS.mac?
   cask "clipy"             # クリップボード履歴
+  cask "espanso"           # テキスト展開 (設定は .config/espanso)
   cask "font-hackgen-nerd" # 端末フォント (Nerd Font)
 end

@@ -1,0 +1,67 @@
+# espanso match file
+
+# For a complete introduction, visit the official docs at: https://espanso.org/docs/
+
+# You can use this file to define the base matches (aka snippets)
+# that will be available in every application when using espanso.
+
+# Matches are substitution rules: when you type the "trigger" string
+# it gets replaced by the "replace" string.
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # Simple text replacement
+  - trigger: ":espanso"
+    replace: "Hi there!"
+
+  # NOTE: espanso uses YAML to define matches, so pay attention to the indentation!
+
+  # But matches can also be dynamic:
+
+  # Print the current date
+  - trigger: ";date"
+    replace: "{{mydate}}"
+    vars:
+      - name: mydate
+        type: date
+        params:
+          format: "%Y/%m/%d"
+
+  # Print the output of a shell command
+  - trigger: ":shell"
+    replace: "{{output}}"
+    vars:
+      - name: output
+        type: shell
+        params:
+          cmd: "echo 'Hello from your shell'"
+        
+  - trigger: ";db"
+    replace: "Databricks"
+  - trigger: ";adb"
+    replace: "Azure Databricks"
+  - trigger: ";ab"
+    replace: "Azure Databricks"
+  - trigger: ";sf"
+    replace: "Salesforce"
+  - trigger: ";af"
+    replace: "Agentforce"
+  - trigger: ";dc"
+    replace: "Data 360"
+  # メアド等の個人情報は private.yml (git-ignored) に置く
+  - trigger: ";snow"
+    replace: "Snowflake"
+  - trigger: ";cop"
+    replace: "Copilot"
+  - trigger: ";ms"
+    replace: "Microsoft"
+  - trigger: ";de"
+    replace: "Data Engineer"
+
+  - trigger: ";ose"
+    replace: "お世話になっております。Databricksの永田です。"
+  - trigger: ";ari"
+    replace: "ありがとうございます"
+
+  # And much more! For more information, visit the docs: https://espanso.org/docs/
